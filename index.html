@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>A.O.W.I Actions HUD • v8.7.2 Pro+ (precision)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <span class="bot">🤖</span>
+    <strong>A.O.W.I Actions HUD</strong>
+    <span class="tag">v8.7.2 Pro+ • offline</span>
+  </div>
+  <div id="status" class="chip ready">Ready</div>
+</header>
+
+<main class="wrap">
+  <section class="panel inputs">
+    <div class="grid">
+      <label>Price (Anchor)
+        <input id="price" inputmode="decimal" placeholder="e.g. 3335.69">
+      </label>
+      <label>ATR(14) • H1
+        <input id="atrH1" inputmode="decimal" placeholder="e.g. 6.81">
+      </label>
+      <label>ATR(14) • M15
+        <input id="atrM15" inputmode="decimal" placeholder="optional • tight windows">
+      </label>
+      <label>H1 Bias
+        <select id="bias">
+          <option>Short</option>
+          <option>Neutral</option>
+          <option>Long</option>
+        </select>
+      </label>
+      <label>Posture
+        <select id="posture">
+          <option>Classic+</option>
+          <option>Conservative</option>
+          <option>Aggressive</option>
+        </select>
+      </label>
+      <label>Spread (pts)
+        <input id="spread" inputmode="decimal" placeholder="0.30">
+      </label>
+      <label>Commission (pts, both sides)
+        <input id="commission" inputmode="decimal" placeholder="0.05">
+      </label>
+      <label>View
+        <select id="view">
+          <option value="cards15">A.O.W.I Precision (15m • Cards)</option>
+          <option value="table15">A.O.W.I Precision (15m • Table)</option>
+          <option value="cards60">Classic (1h • Cards)</option>
+          <option value="table60">Classic (1h • Table)</option>
+        </select>
+      </label>
+      <label class="file">Screenshots (optional • M5/M15/H1/H4). OCR is digits-only (optional).
+        <input id="shots" type="file" accept="image/*" multiple>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="analyze">Analyze</button>
+      <button id="clear" class="secondary">Clear</button>
+    </div>
+
+    <div class="tips">Tip: Use <b>H1 ATR(14)</b> as volatility anchor. Screenshots are optional; engine works fully offline with manual inputs. Results auto‑filter trades where <b>TP1 ≤ cost</b> (spread+commission).</div>
+
+    <div class="snapshot" id="snapshot">No run yet</div>
+    <div class="logs" id="logs">Ready.</div>
+  </section>
+
+  <section id="results" class="panel results"></section>
+</main>
+
+<footer class="foot">© A.O.W.I Pro+ • runs offline • GitHub Pages ready</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
